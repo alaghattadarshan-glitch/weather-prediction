@@ -76,13 +76,15 @@ app.use((err, req, res, next) => {
     });
 });
 
-// Start listening
-const server = app.listen(PORT, () => {
-    console.log(`=======================================================`);
-    console.log(`   🌤️  WeatherPredict AI - Web Server Started `);
-    console.log(`   📡  Port: http://localhost:${PORT}`);
-    console.log(`   🌐  Environment: ${process.env.NODE_ENV || 'development'}`);
-    console.log(`=======================================================`);
-});
+// Start listening when run directly (not in Vercel serverless)
+if (!process.env.VERCEL && require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`=======================================================`);
+        console.log(`   🌤️  WeatherPredict AI - Web Server Started `);
+        console.log(`   📡  Port: http://localhost:${PORT}`);
+        console.log(`   🌐  Environment: ${process.env.NODE_ENV || 'development'}`);
+        console.log(`=======================================================`);
+    });
+}
 
-module.exports = { app, server };
+module.exports = app;

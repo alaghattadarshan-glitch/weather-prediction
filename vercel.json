@@ -1,0 +1,57 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "backend/server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "ml/models/*.json",
+          "backend/data/*.json"
+        ]
+      }
+    },
+    {
+      "src": "frontend/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "ml/visualizations/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "backend/server.js"
+    },
+    {
+      "src": "/visualizations/(.*)",
+      "dest": "ml/visualizations/$1"
+    },
+    {
+      "src": "/predict",
+      "dest": "frontend/prediction.html"
+    },
+    {
+      "src": "/prediction",
+      "dest": "frontend/prediction.html"
+    },
+    {
+      "src": "/dashboard",
+      "dest": "frontend/dashboard.html"
+    },
+    {
+      "src": "/about",
+      "dest": "frontend/about.html"
+    },
+    {
+      "src": "/$",
+      "dest": "frontend/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "frontend/$1"
+    }
+  ]
+}

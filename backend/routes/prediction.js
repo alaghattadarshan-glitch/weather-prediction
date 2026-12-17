@@ -3,12 +3,19 @@ const router = express.Router();
 const path = require('path');
 const fs = require('fs');
 const { spawn } = require('child_process');
+const { predict: jsPredict } = require('../utils/mlPredictor');
 
-const LOG_FILE = path.join(__dirname, '..', 'data', 'prediction_history.json');
+const DEFAULT_LOG_FILE = path.join(__dirname, '..', 'data', 'prediction_history.json');
+const LOG_FILE = process.env.VERCEL
+    ? '/tmp/prediction_history.json'
+    : DEFAULT_LOG_FILE;
 
 // Ensure history file exists
 function getHistory() {
     try {
+        if (process.env.VERCEL && !fs.existsSync(LOG_FILE) && fs.existsSync(DEFAULT_LOG_FILE)) {
+            fs.copyFileSync(DEFAULT_LOG_FILE, LOG_FILE);
+        }
         if (!fs.existsSync(path.dirname(LOG_FILE))) {
             fs.mkdirSync(path.dirname(LOG_FILE), { recursive: true });
         }
@@ -106,6 +113,22 @@ function validateInput(body) {
     };
 }
 
+// Helper to record prediction and respond
+function recordAndRespond(res, parsedResult, sanitizedData) {
+    const logEntry = {
+        id: 'pred_' + Date.now(),
+        timestamp: new Date().toISOString(),
+        inputs: sanitizedData,
+        prediction: parsedResult.prediction,
+        confidence: parsedResult.confidence,
+        probabilities: parsedResult.probabilities,
+        icon: parsedResult.icon,
+        explanation: parsedResult.explanation
+    };
+    saveHistory(logEntry);
+    return res.json(parsedResult);
+}
+
 // POST /api/predict
 router.post('/predict', (req, res) => {
     const validation = validateInput(req.body);
@@ -115,6 +138,21 @@ router.post('/predict', (req, res) => {
             message: 'Input validation failed.',
             errors: validation.errors
         });
+    }
+
+    // On Vercel serverless (no Python ML runtime), use pure-JS Random Forest inference
+    if (process.env.VERCEL) {
+        try {
+            const result = jsPredict(validation.sanitizedData);
+            return recordAndRespond(res, result, validation.sanitizedData);
+        } catch (err) {
+            console.error('JS ML inference failed:', err);
+            return res.status(500).json({
+                success: false,
+                message: 'Machine Learning prediction failed.',
+                error: err.message
+            });
+        }
     }
 
     const pythonExecutable = process.platform === 'win32' ? 'python' : 'python3';
@@ -136,22 +174,32 @@ router.post('/predict', (req, res) => {
     });
 
     pyProcess.on('error', (err) => {
-        console.error('Failed to spawn Python process:', err);
-        return res.status(500).json({
-            success: false,
-            message: 'Failed to communicate with Python ML runtime.',
-            error: err.message
-        });
+        console.warn('Python spawn failed, falling back to JS ML inference:', err.message);
+        try {
+            const result = jsPredict(validation.sanitizedData);
+            return recordAndRespond(res, result, validation.sanitizedData);
+        } catch (jsErr) {
+            return res.status(500).json({
+                success: false,
+                message: 'Failed to run ML prediction.',
+                error: jsErr.message
+            });
+        }
     });
 
     pyProcess.on('close', (code) => {
         if (code !== 0) {
-            console.error(`Python script exited with code ${code}:`, stderrData);
-            return res.status(500).json({
-                success: false,
-                message: 'Machine Learning prediction script encountered an error.',
-                stderr: stderrData
-            });
+            console.warn(`Python script exited with code ${code}, falling back to JS ML inference:`, stderrData);
+            try {
+                const result = jsPredict(validation.sanitizedData);
+                return recordAndRespond(res, result, validation.sanitizedData);
+            } catch (jsErr) {
+                return res.status(500).json({
+                    success: false,
+                    message: 'Machine Learning prediction script encountered an error.',
+                    stderr: stderrData
+                });
+            }
         }
 
         try {
@@ -160,20 +208,7 @@ router.post('/predict', (req, res) => {
                 return res.status(400).json(parsedResult);
             }
 
-            // Save prediction to history for real-time dashboard analytics
-            const logEntry = {
-                id: 'pred_' + Date.now(),
-                timestamp: new Date().toISOString(),
-                inputs: validation.sanitizedData,
-                prediction: parsedResult.prediction,
-                confidence: parsedResult.confidence,
-                probabilities: parsedResult.probabilities,
-                icon: parsedResult.icon,
-                explanation: parsedResult.explanation
-            };
-            saveHistory(logEntry);
-
-            return res.json(parsedResult);
+            return recordAndRespond(res, parsedResult, validation.sanitizedData);
         } catch (parseError) {
             console.error('Failed to parse Python JSON output:', stdoutData, parseError);
             return res.status(500).json({
