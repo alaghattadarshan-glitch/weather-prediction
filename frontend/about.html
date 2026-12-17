@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Project - WeatherPredict AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Professional Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-cloud-sun-rain"></i>
+                </div>
+                <span>WeatherPredict<span style="color: var(--primary-blue);">AI</span></span>
+                <span class="brand-badge">ML Core</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="prediction.html" class="nav-link">Predict Weather</a></li>
+                <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                <li><a href="about.html" class="nav-link active">About Project</a></li>
+                <li><a href="prediction.html" class="nav-btn"><i class="fa-solid fa-bolt"></i> Live Predict</a></li>
+            </ul>
+            <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div style="background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%); padding: 3rem 1.5rem 1.5rem;">
+        <div class="container" style="padding-top: 0; padding-bottom: 0;">
+            <span class="section-tag"><i class="fa-solid fa-book-bookmark"></i> Mini Project Report</span>
+            <h1 style="font-size: 2.4rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 0.5rem;">
+                Weather Prediction System Documentation
+            </h1>
+            <p style="color: var(--text-secondary); max-width: 760px; font-size: 1.05rem;">
+                Comprehensive technical overview, problem formulation, mathematical background, architectural pipeline, and algorithm benchmarking for college evaluation and academic project viva.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="container">
+        <div class="about-grid">
+
+            <!-- Left Main Column (Detailed Sections) -->
+            <div>
+
+                <!-- 1. Introduction -->
+                <article class="about-content-card" id="intro">
+                    <h2><i class="fa-solid fa-lightbulb" style="color: var(--primary-blue);"></i> 1. Project Introduction</h2>
+                    <p>
+                        Weather forecasting has traditionally been one of the most computationally demanding challenges in applied physics. Atmospheric states are governed by chaotic thermodynamic interactions, non-linear fluid dynamics, and solar irradiation cycles.
+                    </p>
+                    <p>
+                        The <strong>Weather Prediction System (WeatherPredict AI)</strong> implements a data-driven supervised machine learning framework. Rather than solving computationally prohibitive Navier-Stokes partial differential equations on supercomputing clusters, our machine learning pipeline learns statistical correlations and thermodynamic boundary patterns from historical atmospheric sensor records to predict weather conditions in milliseconds.
+                    </p>
+                </article>
+
+                <!-- 2. Problem Statement & Objectives -->
+                <article class="about-content-card" id="problem-objectives">
+                    <h2><i class="fa-solid fa-bullseye" style="color: var(--primary-blue);"></i> 2. Problem Statement & Objectives</h2>
+                    <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 0.5rem;">Problem Statement:</h3>
+                    <p>
+                        Conventional weather forecasting systems rely heavily on numerical weather prediction (NWP) models that suffer from:
+                    </p>
+                    <ul class="about-list">
+                        <li>High computational complexity requiring hours of runtime per simulation run.</li>
+                        <li>High sensitivity to initial boundary condition errors (the "Butterfly Effect").</li>
+                        <li>Inaccessibility for localized, instantaneous decision-making in agricultural and transport systems.</li>
+                    </ul>
+
+                    <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin: 1.5rem 0 0.5rem;">Project Objectives:</h3>
+                    <ul class="about-list">
+                        <li><strong>Data Preprocessing:</strong> Handle missing sensor readings, eliminate duplicate records, normalize continuous numerical features via StandardScaler, and encode categorical wind directions using One-Hot Encoding.</li>
+                        <li><strong>Multi-Algorithm Training & Benchmarking:</strong> Train and rigorously compare four supervised classification algorithms (Decision Tree, Random Forest, Logistic Regression, and K-Nearest Neighbors) using stratified train-test splits.</li>
+                        <li><strong>Model Persistence:</strong> Persist the best-performing model pipeline using Joblib serialization for fast inference.</li>
+                        <li><strong>Full-Stack Architecture:</strong> Integrate a responsive modern web dashboard (HTML5, CSS3, ES6 JavaScript) with an Express.js Node.js server that interacts with the Python ML runtime via Child Process IPC without resorting to Flask or Django.</li>
+                        <li><strong>Scientific Visualization:</strong> Generate publication-standard statistical charts with Matplotlib and Seaborn alongside dynamic Chart.js client-side analytics.</li>
+                    </ul>
+                </article>
+
+                <!-- 3. Existing vs Proposed System -->
+                <article class="about-content-card" id="existing-vs-proposed">
+                    <h2><i class="fa-solid fa-scale-balanced" style="color: var(--primary-blue);"></i> 3. Existing vs. Proposed System</h2>
+                    <div style="overflow-x: auto; margin-top: 1rem;">
+                        <table class="data-table" style="font-size: 0.88rem;">
+                            <thead>
+                                <tr>
+                                    <th>Parameter</th>
+                                    <th>Traditional NWP System</th>
+                                    <th>Proposed WeatherPredict AI</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Computation Method</strong></td>
+                                    <td>Differential physical equations (thermodynamics & fluid flow)</td>
+                                    <td>Supervised statistical learning on historical records</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hardware Requirements</strong></td>
+                                    <td>High-Performance Supercomputing Clusters (HPC)</td>
+                                    <td>Standard commodity hardware / edge servers</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Inference Latency</strong></td>
+                                    <td>Minutes to hours per forecast cycle</td>
+                                    <td>Less than 50 milliseconds per inquiry</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Continuous Optimization</strong></td>
+                                    <td>Requires manual physical model recalibration</td>
+                                    <td>Automated retraining pipeline on new CSV datasets</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Architecture</strong></td>
+                                    <td>Monolithic batch scripts</td>
+                                    <td>Decoupled Node.js Express backend + Python ML Engine</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- 4. Machine Learning Algorithms -->
+                <article class="about-content-card" id="algorithms">
+                    <h2><i class="fa-solid fa-brain" style="color: var(--primary-blue);"></i> 4. Machine Learning Algorithms Evaluated</h2>
+                    <p>
+                        We evaluated four diverse supervised classification algorithms on a stratified 80-20 train-test split:
+                    </p>
+
+                    <!-- Decision Tree -->
+                    <div style="margin-bottom: 1.5rem; background: var(--sky-ultra-light); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--sky-soft);">
+                        <h4 style="color: var(--primary-navy); font-size: 1.1rem; margin-bottom: 0.35rem;">
+                            <i class="fa-solid fa-sitemap" style="color: var(--primary-blue);"></i> 1. Decision Tree Classifier
+                        </h4>
+                        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                            A non-parametric recursive partitioning algorithm that splits data based on Gini Impurity reduction. It creates an interpretable flowchart-like tree structure representing decision thresholds.
+                        </p>
+                        <span style="font-size: 0.82rem; font-weight: 700; color: var(--primary-blue);">
+                            Test Accuracy: 99.14% | Weighted F1-Score: 99.14% | Training Time: 0.095s
+                        </span>
+                    </div>
+
+                    <!-- Random Forest -->
+                    <div style="margin-bottom: 1.5rem; background: #ecfdf5; padding: 1.25rem; border-radius: 12px; border: 1px solid #a7f3d0;">
+                        <h4 style="color: #065f46; font-size: 1.1rem; margin-bottom: 0.35rem;">
+                            <i class="fa-solid fa-tree" style="color: #10b981;"></i> 2. Random Forest Classifier (🏆 Best Model Selected)
+                        </h4>
+                        <p style="font-size: 0.92rem; color: #047857; margin-bottom: 0.5rem;">
+                            An ensemble bagging meta-estimator that constructs 120 randomized, de-correlated decision trees with bootstrap aggregation (bagging) and random subspace feature selection. The final prediction aggregates votes across all 120 trees, drastically mitigating overfitting.
+                        </p>
+                        <span style="font-size: 0.82rem; font-weight: 800; color: #065f46;">
+                            Test Accuracy: 99.86% | Weighted F1-Score: 99.86% | Selected as Production Pipeline
+                        </span>
+                    </div>
+
+                    <!-- Logistic Regression -->
+                    <div style="margin-bottom: 1.5rem; background: var(--sky-ultra-light); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--sky-soft);">
+                        <h4 style="color: var(--primary-navy); font-size: 1.1rem; margin-bottom: 0.35rem;">
+                            <i class="fa-solid fa-chart-line" style="color: var(--primary-blue);"></i> 3. Multinomial Logistic Regression
+                        </h4>
+                        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                            A linear model applying the Softmax function over a linear combination of standardized meteorological parameters to compute multi-class posterior probability distributions.
+                        </p>
+                        <span style="font-size: 0.82rem; font-weight: 700; color: var(--primary-blue);">
+                            Test Accuracy: 99.86% | Weighted F1-Score: 99.86% | Training Time: 0.284s
+                        </span>
+                    </div>
+
+                    <!-- KNN -->
+                    <div style="background: var(--sky-ultra-light); padding: 1.25rem; border-radius: 12px; border: 1px solid var(--sky-soft);">
+                        <h4 style="color: var(--primary-navy); font-size: 1.1rem; margin-bottom: 0.35rem;">
+                            <i class="fa-solid fa-circle-nodes" style="color: var(--primary-blue);"></i> 4. K-Nearest Neighbors (KNN)
+                        </h4>
+                        <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                            An instance-based non-parametric classifier ($k=7$) utilizing Minkowski distance metrics with inverse distance weighting to classify inputs based on majority votes in normalized feature space.
+                        </p>
+                        <span style="font-size: 0.82rem; font-weight: 700; color: var(--primary-blue);">
+                            Test Accuracy: 99.57% | Weighted F1-Score: 99.57% | Training Time: 0.056s
+                        </span>
+                    </div>
+                </article>
+
+                <!-- 5. System Architecture -->
+                <article class="about-content-card" id="architecture">
+                    <h2><i class="fa-solid fa-diagram-project" style="color: var(--primary-blue);"></i> 5. End-to-End System Architecture</h2>
+                    <p>
+                        The application uses a cleanly decoupled, microservice-inspired architecture where Node.js handles HTTP routing, security, and UI asset delivery, while Python is invoked as a dedicated machine learning execution engine via `child_process.spawn`.
+                    </p>
+
+                    <div class="arch-diagram">
+                        <div class="arch-node">
+                            <i class="fa-solid fa-desktop"></i> Client Web Browser<br>
+                            <small style="font-weight: 500; color: var(--text-muted);">HTML5 / CSS3 / ES6 / Chart.js</small>
+                        </div>
+                        <div class="arch-arrow">↓ HTTP REST (JSON)</div>
+                        <div class="arch-node" style="border-color: #10b981;">
+                            <i class="fa-brands fa-node-js"></i> Node.js & Express Server<br>
+                            <small style="font-weight: 500; color: var(--text-muted);">Validation, Routing & History Log</small>
+                        </div>
+                        <div class="arch-arrow">↓ Child Process IPC (`spawn`)</div>
+                        <div class="arch-node" style="border-color: #f59e0b;">
+                            <i class="fa-brands fa-python"></i> Python ML Engine (`predict.py`)<br>
+                            <small style="font-weight: 500; color: var(--text-muted);">StandardScaler + OneHot + Random Forest</small>
+                        </div>
+                        <div class="arch-arrow">↓ Model Inference</div>
+                        <div class="arch-node" style="border-color: #7c3aed;">
+                            <i class="fa-solid fa-brain"></i> Serialized Trained Model<br>
+                            <small style="font-weight: 500; color: var(--text-muted);">`best_weather_model.joblib` / JSON weights</small>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. Advantages, Applications & Future Scope -->
+                <article class="about-content-card" id="future">
+                    <h2><i class="fa-solid fa-rocket" style="color: var(--primary-blue);"></i> 6. Advantages, Applications & Future Scope</h2>
+                    
+                    <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin-bottom: 0.5rem;">Key Advantages:</h3>
+                    <ul class="about-list">
+                        <li><strong>High Accuracy:</strong> 99.86% classification accuracy across all 5 weather classes.</li>
+                        <li><strong>Low Latency:</strong> Inference computed within tens of milliseconds.</li>
+                        <li><strong>No Heavy Python Web Framework:</strong> Lightweight Node.js server eliminates Flask/Django overhead.</li>
+                        <li><strong>Interpretability:</strong> Meteorological thermodynamic explanations accompany every statistical probability score.</li>
+                    </ul>
+
+                    <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin: 1.5rem 0 0.5rem;">Practical Applications:</h3>
+                    <ul class="about-list">
+                        <li><strong>Smart Agriculture:</strong> Timely irrigation and crop protection decisions based on hyper-local weather predictions.</li>
+                        <li><strong>Aviation & Maritime Logistics:</strong> Rapid identification of severe turbulence and storm patterns.</li>
+                        <li><strong>Renewable Energy Management:</strong> Forecasting solar irradiance and wind farm output based on cloud cover and wind speed.</li>
+                    </ul>
+
+                    <h3 style="font-size: 1.15rem; color: var(--primary-dark); margin: 1.5rem 0 0.5rem;">Future Enhancements:</h3>
+                    <ul class="about-list">
+                        <li>Integration with live IoT atmospheric sensor networks via MQTT / WebSockets.</li>
+                        <li>Sequential time-series forecasting using Recurrent Neural Networks (LSTM / GRU).</li>
+                        <li>Satellite radar and cloud imagery classification using Convolutional Neural Networks (CNN).</li>
+                    </ul>
+                </article>
+
+            </div>
+
+            <!-- Right Sidebar Column (Metadata & Tech Stack) -->
+            <div>
+                <!-- Project Quick Facts Card -->
+                <div class="about-content-card" style="position: sticky; top: 90px;">
+                    <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 1.25rem;">
+                        <i class="fa-solid fa-circle-info" style="color: var(--primary-blue);"></i> Project Details
+                    </h3>
+
+                    <div style="font-size: 0.88rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.85rem;">
+                        <div>
+                            <strong style="color: var(--primary-navy); display: block;">Project Title:</strong>
+                            Weather Prediction System Using Machine Learning
+                        </div>
+                        <div>
+                            <strong style="color: var(--primary-navy); display: block;">Domain:</strong>
+                            Machine Learning & Data Science
+                        </div>
+                        <div>
+                            <strong style="color: var(--primary-navy); display: block;">Project Type:</strong>
+                            Supervised Multi-class Classification
+                        </div>
+                        <div>
+                            <strong style="color: var(--primary-navy); display: block;">Target Classes (5):</strong>
+                            Sunny, Cloudy, Rainy, Stormy, Foggy
+                        </div>
+                        <div>
+                            <strong style="color: var(--primary-navy); display: block;">Best Model:</strong>
+                            Random Forest Classifier (99.86% Accuracy)
+                        </div>
+                        <div>
+                            <strong style="color: var(--primary-navy); display: block;">Dataset:</strong>
+                            Historical Weather Dataset (3,552 records)
+                        </div>
+                        <div>
+                            <strong style="color: var(--primary-navy); display: block;">Academic Level:</strong>
+                            College Machine Learning Mini Project
+                        </div>
+                    </div>
+
+                    <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid var(--card-border);">
+
+                    <h4 style="font-size: 0.95rem; font-weight: 800; color: var(--primary-navy); margin-bottom: 0.75rem;">
+                        Technology Stack
+                    </h4>
+                    <div class="tech-badges">
+                        <span class="tech-badge">Node.js</span>
+                        <span class="tech-badge">Express.js</span>
+                        <span class="tech-badge">Python 3</span>
+                        <span class="tech-badge">Scikit-Learn</span>
+                        <span class="tech-badge">NumPy</span>
+                        <span class="tech-badge">Pandas</span>
+                        <span class="tech-badge">SciPy</span>
+                        <span class="tech-badge">Joblib</span>
+                        <span class="tech-badge">Matplotlib</span>
+                        <span class="tech-badge">Seaborn</span>
+                        <span class="tech-badge">Chart.js</span>
+                        <span class="tech-badge">HTML5 / CSS3</span>
+                    </div>
+
+                    <div style="margin-top: 1.75rem;">
+                        <a href="prediction.html" class="btn-primary" style="width: 100%; justify-content: center;">
+                            <i class="fa-solid fa-bolt"></i> Test Prediction Form
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>WeatherPredict AI</h3>
+                <p>
+                    A comprehensive Machine Learning mini project applying supervised classification algorithms to predict meteorological conditions from thermodynamic measurements.
+                </p>
+                <div style="margin-top: 1rem; font-size: 0.8rem; color: #64748b;">
+                    College Academic Project Demonstration &copy; 2026
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="prediction.html">Predict Weather</a></li>
+                    <li><a href="dashboard.html">Analytics Dashboard</a></li>
+                    <li><a href="about.html">About Project</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ML Architecture</h4>
+                <ul>
+                    <li><a href="about.html#algorithms">Random Forest (Best)</a></li>
+                    <li><a href="about.html#algorithms">Decision Tree</a></li>
+                    <li><a href="about.html#algorithms">Logistic Regression</a></li>
+                    <li><a href="about.html#algorithms">K-Nearest Neighbors</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Technology Stack</h4>
+                <ul>
+                    <li><a href="about.html#tech">Node.js & Express</a></li>
+                    <li><a href="about.html#tech">Python 3 & Scikit-Learn</a></li>
+                    <li><a href="about.html#tech">Child Process IPC</a></li>
+                    <li><a href="about.html#tech">Chart.js & Matplotlib</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>Project Domain: Machine Learning & Data Science</span>
+            <span>Supervised Weather Classification System</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

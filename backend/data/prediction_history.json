@@ -1,0 +1,477 @@
+[
+  {
+    "id": "pred_1797483037168",
+    "timestamp": "2026-12-17T04:50:37.168Z",
+    "inputs": {
+      "Temperature": 28.5,
+      "Humidity": 40,
+      "Atmospheric_Pressure": 1018,
+      "Wind_Speed": 8,
+      "Cloud_Cover": 12,
+      "Precipitation": 0,
+      "Wind_Direction": "North",
+      "Visibility": 19
+    },
+    "prediction": "Sunny",
+    "confidence": 100,
+    "probabilities": {
+      "Cloudy": 0,
+      "Foggy": 0,
+      "Rainy": 0,
+      "Stormy": 0,
+      "Sunny": 1
+    },
+    "icon": "sun",
+    "explanation": "Model predicts Sunny (100.0% confidence). The high atmospheric pressure (1018.0 hPa) creates a stable anticyclonic system with minimal cloud cover (12.0%) and low humidity (40.0%), providing excellent visibility (19.0 km)."
+  },
+  {
+    "id": "pred_1795104019025",
+    "timestamp": "2026-11-19T16:00:19.025Z",
+    "inputs": {
+      "Temperature": 17.5,
+      "Humidity": 90,
+      "Atmospheric_Pressure": 1003.5,
+      "Wind_Speed": 24,
+      "Cloud_Cover": 92,
+      "Precipitation": 14.5,
+      "Wind_Direction": "South-East",
+      "Visibility": 4.5
+    },
+    "prediction": "Rainy",
+    "confidence": 99.17,
+    "probabilities": {
+      "Cloudy": 0.0029,
+      "Foggy": 0.0001,
+      "Rainy": 0.9917,
+      "Stormy": 0.0053,
+      "Sunny": 0
+    },
+    "icon": "cloud-rain",
+    "explanation": "Model predicts Rainy (99.2% confidence). Saturated air with 90.0% relative humidity, low barometric pressure (1003.5 hPa), and sustained precipitation (14.5 mm) indicate active condensation and frontal precipitation."
+  },
+  {
+    "id": "pred_1795103929773",
+    "timestamp": "2026-11-19T15:58:49.773Z",
+    "inputs": {
+      "Temperature": 7.5,
+      "Humidity": 97.5,
+      "Atmospheric_Pressure": 1018,
+      "Wind_Speed": 3.5,
+      "Cloud_Cover": 45,
+      "Precipitation": 0,
+      "Wind_Direction": "North-West",
+      "Visibility": 0.8
+    },
+    "prediction": "Foggy",
+    "confidence": 99.97,
+    "probabilities": {
+      "Cloudy": 0.0003,
+      "Foggy": 0.9997,
+      "Rainy": 0,
+      "Stormy": 0,
+      "Sunny": 0
+    },
+    "icon": "cloud-fog",
+    "explanation": "Model predicts Foggy (100.0% confidence). Air temperature (7.5°C) has dropped close to dew point with near-saturated humidity (97.5%). Calm winds (3.5 km/h) allow ground-level water droplets to persist, reducing visibility to 0.8 km."
+  },
+  {
+    "id": "pred_1795102295397",
+    "timestamp": "2026-11-19T15:31:35.397Z",
+    "inputs": {
+      "Temperature": 31,
+      "Humidity": 34,
+      "Atmospheric_Pressure": 1019.5,
+      "Wind_Speed": 8.5,
+      "Cloud_Cover": 10,
+      "Precipitation": 0,
+      "Wind_Direction": "North",
+      "Visibility": 20
+    },
+    "prediction": "Sunny",
+    "confidence": 100,
+    "probabilities": {
+      "Cloudy": 0,
+      "Foggy": 0,
+      "Rainy": 0,
+      "Stormy": 0,
+      "Sunny": 1
+    },
+    "icon": "sun",
+    "explanation": "Model predicts Sunny (100.0% confidence). The high atmospheric pressure (1019.5 hPa) creates a stable anticyclonic system with minimal cloud cover (10.0%) and low humidity (34.0%), providing excellent visibility (20.0 km)."
+  },
+  {
+    "id": "pred_1795101210623",
+    "timestamp": "2026-11-19T15:13:30.623Z",
+    "inputs": {
+      "Temperature": 31,
+      "Humidity": 32,
+      "Atmospheric_Pressure": 1019.5,
+      "Wind_Speed": 100,
+      "Cloud_Cover": 10,
+      "Precipitation": 0,
+      "Wind_Direction": "South",
+      "Visibility": 10
+    },
+    "prediction": "Sunny",
+    "confidence": 88.86,
+    "probabilities": {
+      "Cloudy": 0.1114,
+      "Foggy": 0,
+      "Rainy": 0,
+      "Stormy": 0,
+      "Sunny": 0.8886
+    },
+    "icon": "sun",
+    "explanation": "Model predicts Sunny (88.9% confidence). The high atmospheric pressure (1019.5 hPa) creates a stable anticyclonic system with minimal cloud cover (10.0%) and low humidity (32.0%), providing excellent visibility (10.0 km)."
+  },
+  {
+    "id": "pred_1795101152422",
+    "timestamp": "2026-11-19T15:12:32.422Z",
+    "inputs": {
+      "Temperature": 31,
+      "Humidity": 34,
+      "Atmospheric_Pressure": 1019.5,
+      "Wind_Speed": 8.5,
+      "Cloud_Cover": 10,
+      "Precipitation": 0,
+      "Wind_Direction": "North",
+      "Visibility": 20
+    },
+    "prediction": "Sunny",
+    "confidence": 100,
+    "probabilities": {
+      "Cloudy": 0,
+      "Foggy": 0,
+      "Rainy": 0,
+      "Stormy": 0,
+      "Sunny": 1
+    },
+    "icon": "sun",
+    "explanation": "Model predicts Sunny (100.0% confidence). The high atmospheric pressure (1019.5 hPa) creates a stable anticyclonic system with minimal cloud cover (10.0%) and low humidity (34.0%), providing excellent visibility (20.0 km)."
+  },
+  {
+    "id": "pred_1795020117795",
+    "timestamp": "2026-11-18T16:41:57.795Z",
+    "inputs": {
+      "Temperature": 31,
+      "Humidity": 34,
+      "Atmospheric_Pressure": 1019.5,
+      "Wind_Speed": 8.5,
+      "Cloud_Cover": 10,
+      "Precipitation": 0,
+      "Wind_Direction": "North",
+      "Visibility": 20
+    },
+    "prediction": "Sunny",
+    "confidence": 100,
+    "probabilities": {
+      "Cloudy": 0,
+      "Foggy": 0,
+      "Rainy": 0,
+      "Stormy": 0,
+      "Sunny": 1
+    },
+    "icon": "sun",
+    "explanation": "Model predicts Sunny (100.0% confidence). The high atmospheric pressure (1019.5 hPa) creates a stable anticyclonic system with minimal cloud cover (10.0%) and low humidity (34.0%), providing excellent visibility (20.0 km)."
+  },
+  {
+    "id": "pred_1795020077606",
+    "timestamp": "2026-11-18T16:41:17.606Z",
+    "inputs": {
+      "Temperature": 20,
+      "Humidity": 70,
+      "Atmospheric_Pressure": 1012,
+      "Wind_Speed": 15,
+      "Cloud_Cover": 80,
+      "Precipitation": 0.1,
+      "Wind_Direction": "West",
+      "Visibility": 11.5
+    },
+    "prediction": "Cloudy",
+    "confidence": 99.79,
+    "probabilities": {
+      "Cloudy": 0.9979,
+      "Foggy": 0.0004,
+      "Rainy": 0.0005,
+      "Stormy": 0,
+      "Sunny": 0.0011
+    },
+    "icon": "cloud",
+    "explanation": "Model predicts Cloudy (99.8% confidence). Atmospheric moisture has accumulated with 80.0% cloud cover and 70.0% humidity. The barometric pressure is neutral (1012.0 hPa) with low precipitation (0.1 mm), preventing immediate heavy downpour."
+  },
+  {
+    "id": "pred_1795020035870",
+    "timestamp": "2026-11-18T16:40:35.870Z",
+    "inputs": {
+      "Temperature": 15,
+      "Humidity": 45,
+      "Atmospheric_Pressure": 1080,
+      "Wind_Speed": 12,
+      "Cloud_Cover": 15,
+      "Precipitation": 0,
+      "Wind_Direction": "West",
+      "Visibility": 18
+    },
+    "prediction": "Sunny",
+    "confidence": 94.54,
+    "probabilities": {
+      "Cloudy": 0.0483,
+      "Foggy": 0.0063,
+      "Rainy": 0,
+      "Stormy": 0,
+      "Sunny": 0.9454
+    },
+    "icon": "sun",
+    "explanation": "Model predicts Sunny (94.5% confidence). The high atmospheric pressure (1080.0 hPa) creates a stable anticyclonic system with minimal cloud cover (15.0%) and low humidity (45.0%), providing excellent visibility (18.0 km)."
+  },
+  {
+    "id": "pred_1795019924167",
+    "timestamp": "2026-11-18T16:38:44.167Z",
+    "inputs": {
+      "Temperature": 20,
+      "Humidity": 70,
+      "Atmospheric_Pressure": 1012,
+      "Wind_Speed": 15,
+      "Cloud_Cover": 80,
+      "Precipitation": 0.1,
+      "Wind_Direction": "West",
+      "Visibility": 11.5
+    },
+    "prediction": "Cloudy",
+    "confidence": 99.79,
+    "probabilities": {
+      "Cloudy": 0.9979,
+      "Foggy": 0.0004,
+      "Rainy": 0.0005,
+      "Stormy": 0,
+      "Sunny": 0.0011
+    },
+    "icon": "cloud",
+    "explanation": "Model predicts Cloudy (99.8% confidence). Atmospheric moisture has accumulated with 80.0% cloud cover and 70.0% humidity. The barometric pressure is neutral (1012.0 hPa) with low precipitation (0.1 mm), preventing immediate heavy downpour."
+  },
+  {
+    "id": "pred_1795016548267",
+    "timestamp": "2026-11-18T15:42:28.267Z",
+    "inputs": {
+      "Temperature": 20,
+      "Humidity": 70,
+      "Atmospheric_Pressure": 1012,
+      "Wind_Speed": 15,
+      "Cloud_Cover": 80,
+      "Precipitation": 0.1,
+      "Wind_Direction": "West",
+      "Visibility": 11.5
+    },
+    "prediction": "Cloudy",
+    "confidence": 99.79,
+    "probabilities": {
+      "Cloudy": 0.9979,
+      "Foggy": 0.0004,
+      "Rainy": 0.0005,
+      "Stormy": 0,
+      "Sunny": 0.0011
+    },
+    "icon": "cloud",
+    "explanation": "Model predicts Cloudy (99.8% confidence). Atmospheric moisture has accumulated with 80.0% cloud cover and 70.0% humidity. The barometric pressure is neutral (1012.0 hPa) with low precipitation (0.1 mm), preventing immediate heavy downpour."
+  },
+  {
+    "id": "pred_1795016007546",
+    "timestamp": "2026-11-18T15:33:27.546Z",
+    "inputs": {
+      "Temperature": 20,
+      "Humidity": 70,
+      "Atmospheric_Pressure": 1012,
+      "Wind_Speed": 15,
+      "Cloud_Cover": 80,
+      "Precipitation": 0.1,
+      "Wind_Direction": "West",
+      "Visibility": 11.5
+    },
+    "prediction": "Cloudy",
+    "confidence": 99.79,
+    "probabilities": {
+      "Cloudy": 0.9979,
+      "Foggy": 0.0004,
+      "Rainy": 0.0005,
+      "Stormy": 0,
+      "Sunny": 0.0011
+    },
+    "icon": "cloud",
+    "explanation": "Model predicts Cloudy (99.8% confidence). Atmospheric moisture has accumulated with 80.0% cloud cover and 70.0% humidity. The barometric pressure is neutral (1012.0 hPa) with low precipitation (0.1 mm), preventing immediate heavy downpour."
+  },
+  {
+    "id": "pred_1795014785489",
+    "timestamp": "2026-11-18T15:13:05.489Z",
+    "inputs": {
+      "Temperature": 20,
+      "Humidity": 70,
+      "Atmospheric_Pressure": 1012,
+      "Wind_Speed": 15,
+      "Cloud_Cover": 80,
+      "Precipitation": 0.1,
+      "Wind_Direction": "West",
+      "Visibility": 11.5
+    },
+    "prediction": "Cloudy",
+    "confidence": 99.79,
+    "probabilities": {
+      "Cloudy": 0.9979,
+      "Foggy": 0.0004,
+      "Rainy": 0.0005,
+      "Stormy": 0,
+      "Sunny": 0.0011
+    },
+    "icon": "cloud",
+    "explanation": "Model predicts Cloudy (99.8% confidence). Atmospheric moisture has accumulated with 80.0% cloud cover and 70.0% humidity. The barometric pressure is neutral (1012.0 hPa) with low precipitation (0.1 mm), preventing immediate heavy downpour."
+  },
+  {
+    "id": "pred_1795014759637",
+    "timestamp": "2026-11-18T15:12:39.637Z",
+    "inputs": {
+      "Temperature": 20,
+      "Humidity": 70,
+      "Atmospheric_Pressure": 1012,
+      "Wind_Speed": 15,
+      "Cloud_Cover": 80,
+      "Precipitation": 0.1,
+      "Wind_Direction": "West",
+      "Visibility": 11.5
+    },
+    "prediction": "Cloudy",
+    "confidence": 99.79,
+    "probabilities": {
+      "Cloudy": 0.9979,
+      "Foggy": 0.0004,
+      "Rainy": 0.0005,
+      "Stormy": 0,
+      "Sunny": 0.0011
+    },
+    "icon": "cloud",
+    "explanation": "Model predicts Cloudy (99.8% confidence). Atmospheric moisture has accumulated with 80.0% cloud cover and 70.0% humidity. The barometric pressure is neutral (1012.0 hPa) with low precipitation (0.1 mm), preventing immediate heavy downpour."
+  },
+  {
+    "id": "pred_1794987001",
+    "timestamp": "2026-11-18T07:45:00.000Z",
+    "inputs": {
+      "Temperature": 31,
+      "Humidity": 34,
+      "Atmospheric_Pressure": 1019.5,
+      "Wind_Speed": 8.5,
+      "Cloud_Cover": 10,
+      "Precipitation": 0,
+      "Wind_Direction": "North",
+      "Visibility": 20
+    },
+    "prediction": "Sunny",
+    "confidence": 98.6,
+    "probabilities": {
+      "Sunny": 0.986,
+      "Cloudy": 0.014,
+      "Rainy": 0,
+      "Stormy": 0,
+      "Foggy": 0
+    },
+    "icon": "sun",
+    "explanation": "Model predicts Sunny (98.6% confidence). High atmospheric pressure (1019.5 hPa) with minimal cloud cover (10.0%) and low humidity (34.0%) provides excellent visibility."
+  },
+  {
+    "id": "pred_1794987002",
+    "timestamp": "2026-11-18T07:48:30.000Z",
+    "inputs": {
+      "Temperature": 17.5,
+      "Humidity": 90,
+      "Atmospheric_Pressure": 1003.5,
+      "Wind_Speed": 24,
+      "Cloud_Cover": 92,
+      "Precipitation": 14.5,
+      "Wind_Direction": "South-East",
+      "Visibility": 4.5
+    },
+    "prediction": "Rainy",
+    "confidence": 99.3,
+    "probabilities": {
+      "Sunny": 0,
+      "Cloudy": 0.002,
+      "Rainy": 0.993,
+      "Stormy": 0.005,
+      "Foggy": 0
+    },
+    "icon": "cloud-rain",
+    "explanation": "Model predicts Rainy (99.3% confidence). Saturated air with 90.0% relative humidity, low barometric pressure (1003.5 hPa), and sustained precipitation (14.5 mm) indicate active condensation."
+  },
+  {
+    "id": "pred_1794987003",
+    "timestamp": "2026-11-18T07:51:15.000Z",
+    "inputs": {
+      "Temperature": 22,
+      "Humidity": 95,
+      "Atmospheric_Pressure": 986,
+      "Wind_Speed": 54,
+      "Cloud_Cover": 98,
+      "Precipitation": 42,
+      "Wind_Direction": "South",
+      "Visibility": 1.8
+    },
+    "prediction": "Stormy",
+    "confidence": 99.98,
+    "probabilities": {
+      "Sunny": 0,
+      "Cloudy": 0,
+      "Rainy": 0.0002,
+      "Stormy": 0.9998,
+      "Foggy": 0
+    },
+    "icon": "cloud-lightning",
+    "explanation": "Model predicts Stormy (100.0% confidence). Critical low-pressure system (986.0 hPa) coupled with gale-force wind speeds (54.0 km/h) and torrential precipitation (42.0 mm) creates severe instability."
+  },
+  {
+    "id": "pred_1794987004",
+    "timestamp": "2026-11-18T07:53:40.000Z",
+    "inputs": {
+      "Temperature": 20,
+      "Humidity": 70,
+      "Atmospheric_Pressure": 1012,
+      "Wind_Speed": 15,
+      "Cloud_Cover": 80,
+      "Precipitation": 0.1,
+      "Wind_Direction": "West",
+      "Visibility": 11.5
+    },
+    "prediction": "Cloudy",
+    "confidence": 96.4,
+    "probabilities": {
+      "Sunny": 0.025,
+      "Cloudy": 0.964,
+      "Rainy": 0.011,
+      "Stormy": 0,
+      "Foggy": 0
+    },
+    "icon": "cloud",
+    "explanation": "Model predicts Cloudy (96.4% confidence). Atmospheric moisture has accumulated with 80.0% cloud cover and neutral pressure (1012.0 hPa)."
+  },
+  {
+    "id": "pred_1794987005",
+    "timestamp": "2026-11-18T07:56:00.000Z",
+    "inputs": {
+      "Temperature": 7.5,
+      "Humidity": 97.5,
+      "Atmospheric_Pressure": 1018,
+      "Wind_Speed": 3.5,
+      "Cloud_Cover": 45,
+      "Precipitation": 0,
+      "Wind_Direction": "North-West",
+      "Visibility": 0.8
+    },
+    "prediction": "Foggy",
+    "confidence": 99.2,
+    "probabilities": {
+      "Sunny": 0,
+      "Cloudy": 0.008,
+      "Rainy": 0,
+      "Stormy": 0,
+      "Foggy": 0.992
+    },
+    "icon": "cloud-fog",
+    "explanation": "Model predicts Foggy (99.2% confidence). Air temperature (7.5°C) has dropped close to dew point with near-saturated humidity (97.5%) and calm winds."
+  }
+]

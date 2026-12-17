@@ -1,0 +1,209 @@
+{
+    "best_model": "Random Forest",
+    "dataset_summary": {
+        "total_samples": 3500,
+        "train_samples": 2800,
+        "test_samples": 700,
+        "features": [
+            "Temperature",
+            "Humidity",
+            "Atmospheric_Pressure",
+            "Wind_Speed",
+            "Cloud_Cover",
+            "Precipitation",
+            "Visibility",
+            "Wind_Direction"
+        ],
+        "classes": [
+            "Sunny",
+            "Cloudy",
+            "Rainy",
+            "Stormy",
+            "Foggy"
+        ]
+    },
+    "cleaning_stats": {
+        "initial_rows": 3552,
+        "cleaned_rows": 3500,
+        "duplicates_removed": 52,
+        "missing_values_handled": 52
+    },
+    "models": {
+        "Decision Tree": {
+            "accuracy": 99.14,
+            "precision": 99.15,
+            "recall": 99.14,
+            "f1_score": 99.14,
+            "training_time_sec": 0.1265,
+            "confusion_matrix": [
+                [
+                    140,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    1,
+                    139,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    136,
+                    4,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    139,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0,
+                    140
+                ]
+            ]
+        },
+        "Random Forest": {
+            "accuracy": 99.86,
+            "precision": 99.86,
+            "recall": 99.86,
+            "f1_score": 99.86,
+            "training_time_sec": 2.9964,
+            "confusion_matrix": [
+                [
+                    140,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    140,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    139,
+                    1,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    140,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0,
+                    140
+                ]
+            ]
+        },
+        "Logistic Regression": {
+            "accuracy": 99.86,
+            "precision": 99.86,
+            "recall": 99.86,
+            "f1_score": 99.86,
+            "training_time_sec": 0.338,
+            "confusion_matrix": [
+                [
+                    140,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    140,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    139,
+                    1,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    140,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0,
+                    140
+                ]
+            ]
+        },
+        "K-Nearest Neighbors": {
+            "accuracy": 99.57,
+            "precision": 99.57,
+            "recall": 99.57,
+            "f1_score": 99.57,
+            "training_time_sec": 0.1188,
+            "confusion_matrix": [
+                [
+                    140,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    140,
+                    0,
+                    0,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    138,
+                    2,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    1,
+                    139,
+                    0
+                ],
+                [
+                    0,
+                    0,
+                    0,
+                    0,
+                    140
+                ]
+            ]
+        }
+    }
+}

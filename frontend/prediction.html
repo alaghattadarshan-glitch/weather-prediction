@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict Weather - WeatherPredict AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Professional Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-cloud-sun-rain"></i>
+                </div>
+                <span>WeatherPredict<span style="color: var(--primary-blue);">AI</span></span>
+                <span class="brand-badge">ML Core</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="prediction.html" class="nav-btn"><i class="fa-solid fa-bolt"></i> Live Predict</a></li>
+            </ul>
+            <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div style="background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%); padding: 3rem 1.5rem 1.5rem;">
+        <div class="container" style="padding-top: 0; padding-bottom: 0;">
+            <span class="section-tag"><i class="fa-solid fa-sliders"></i> Inference Console</span>
+            <h1 style="font-size: 2.4rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 0.5rem;">
+                Real-Time Weather Prediction
+            </h1>
+            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem;">
+                Enter atmospheric parameters below or click one of the preset scenarios. The Node.js server passes these values to the trained Scikit-Learn model via IPC to compute weather class probabilities in real-time.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Prediction Section -->
+    <main class="container">
+        <div class="prediction-wrapper">
+
+            <!-- Prediction Form Card -->
+            <div class="form-card">
+                <div class="form-header">
+                    <h2><i class="fa-solid fa-satellite-dish" style="color: var(--primary-blue);"></i> Atmospheric Sensor Inputs</h2>
+                    <p>Provide all 8 meteorological features for model evaluation.</p>
+                </div>
+
+                <!-- Quick-Fill Presets for Demo Testing -->
+                <div class="preset-bar">
+                    <div class="preset-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Quick Demo Presets:</div>
+                    <button type="button" class="btn-preset" data-preset="sunny">☀️ Sunny Preset</button>
+                    <button type="button" class="btn-preset" data-preset="cloudy">☁️ Cloudy Preset</button>
+                    <button type="button" class="btn-preset" data-preset="rainy">🌧️ Rainy Preset</button>
+                    <button type="button" class="btn-preset" data-preset="stormy">⛈️ Stormy Preset</button>
+                    <button type="button" class="btn-preset" data-preset="foggy">🌫️ Foggy Preset</button>
+                </div>
+
+                <form id="predictionForm" novalidate>
+                    <div class="form-grid">
+                        <!-- 1. Temperature -->
+                        <div class="input-group">
+                            <label for="temperature">
+                                <span>Temperature</span>
+                                <span class="unit">(°C)</span>
+                            </label>
+                            <input type="number" id="temperature" name="Temperature" class="input-control" 
+                                   placeholder="e.g. 28.5" step="0.1" min="-50" max="65" required>
+                            <span class="error-text" id="err-temperature">Please enter temperature (-50°C to 65°C).</span>
+                        </div>
+
+                        <!-- 2. Humidity -->
+                        <div class="input-group">
+                            <label for="humidity">
+                                <span>Relative Humidity</span>
+                                <span class="unit">(%)</span>
+                            </label>
+                            <input type="number" id="humidity" name="Humidity" class="input-control" 
+                                   placeholder="e.g. 45.0" step="0.1" min="0" max="100" required>
+                            <span class="error-text" id="err-humidity">Please enter humidity (0% to 100%).</span>
+                        </div>
+
+                        <!-- 3. Atmospheric Pressure -->
+                        <div class="input-group">
+                            <label for="pressure">
+                                <span>Atmospheric Pressure</span>
+                                <span class="unit">(hPa)</span>
+                            </label>
+                            <input type="number" id="pressure" name="Atmospheric_Pressure" class="input-control" 
+                                   placeholder="e.g. 1018.0" step="0.1" min="850" max="1100" required>
+                            <span class="error-text" id="err-pressure">Pressure must be between 850 and 1100 hPa.</span>
+                        </div>
+
+                        <!-- 4. Wind Speed -->
+                        <div class="input-group">
+                            <label for="windSpeed">
+                                <span>Wind Speed</span>
+                                <span class="unit">(km/h)</span>
+                            </label>
+                            <input type="number" id="windSpeed" name="Wind_Speed" class="input-control" 
+                                   placeholder="e.g. 12.0" step="0.1" min="0" max="200" required>
+                            <span class="error-text" id="err-windSpeed">Wind speed must be between 0 and 200 km/h.</span>
+                        </div>
+
+                        <!-- 5. Cloud Cover -->
+                        <div class="input-group">
+                            <label for="cloudCover">
+                                <span>Cloud Cover</span>
+                                <span class="unit">(%)</span>
+                            </label>
+                            <input type="number" id="cloudCover" name="Cloud_Cover" class="input-control" 
+                                   placeholder="e.g. 15.0" step="0.1" min="0" max="100" required>
+                            <span class="error-text" id="err-cloudCover">Cloud cover must be between 0% and 100%.</span>
+                        </div>
+
+                        <!-- 6. Precipitation -->
+                        <div class="input-group">
+                            <label for="precipitation">
+                                <span>Precipitation</span>
+                                <span class="unit">(mm)</span>
+                            </label>
+                            <input type="number" id="precipitation" name="Precipitation" class="input-control" 
+                                   placeholder="e.g. 0.0" step="0.1" min="0" max="500" required>
+                            <span class="error-text" id="err-precipitation">Precipitation must be between 0 and 500 mm.</span>
+                        </div>
+
+                        <!-- 7. Wind Direction -->
+                        <div class="input-group">
+                            <label for="windDirection">
+                                <span>Wind Direction</span>
+                                <span class="unit">(Compass)</span>
+                            </label>
+                            <select id="windDirection" name="Wind_Direction" class="input-control" required>
+                                <option value="" disabled selected>Select Wind Direction</option>
+                                <option value="North">North (N)</option>
+                                <option value="North-East">North-East (NE)</option>
+                                <option value="East">East (E)</option>
+                                <option value="South-East">South-East (SE)</option>
+                                <option value="South">South (S)</option>
+                                <option value="South-West">South-West (SW)</option>
+                                <option value="West">West (W)</option>
+                                <option value="North-West">North-West (NW)</option>
+                            </select>
+                            <span class="error-text" id="err-windDirection">Please select a valid compass direction.</span>
+                        </div>
+
+                        <!-- 8. Visibility -->
+                        <div class="input-group">
+                            <label for="visibility">
+                                <span>Visibility</span>
+                                <span class="unit">(km)</span>
+                            </label>
+                            <input type="number" id="visibility" name="Visibility" class="input-control" 
+                                   placeholder="e.g. 18.0" step="0.1" min="0" max="100" required>
+                            <span class="error-text" id="err-visibility">Visibility must be between 0 and 100 km.</span>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" id="submitBtn" class="btn-submit">
+                        <span class="spinner" id="btnSpinner"></span>
+                        <span id="btnText"><i class="fa-solid fa-cloud-bolt"></i> Predict Weather Condition</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Prediction Results Display Card -->
+            <div class="result-card" id="resultCard">
+                
+                <!-- Initial Empty Placeholder -->
+                <div class="result-placeholder" id="placeholderView">
+                    <div class="result-placeholder-icon">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3 style="color: var(--primary-dark); font-size: 1.3rem; margin-bottom: 0.5rem;">Awaiting Input Parameters</h3>
+                    <p style="font-size: 0.9rem; max-width: 300px; margin: 0 auto;">
+                        Fill in the meteorological parameters or pick a preset on the left, then click <strong>Predict Weather Condition</strong> to evaluate.
+                    </p>
+                </div>
+
+                <!-- Active Prediction Results View (Hidden Initially) -->
+                <div class="prediction-active-display" id="resultView">
+                    
+                    <div class="result-header-badge" id="conditionBadge">
+                        <i class="fa-solid fa-circle-check"></i> Supervised Prediction Output
+                    </div>
+
+                    <div class="result-hero">
+                        <div class="result-title-group">
+                            <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase;">Condition</span>
+                            <h3 id="predictedCondition">Sunny</h3>
+                            <span class="confidence-badge" id="confidenceBadge">98.5% Confidence Score</span>
+                        </div>
+                        <div class="result-icon-large" id="conditionIconWrap">
+                            <i class="fa-solid fa-sun" style="color: var(--sunny);"></i>
+                        </div>
+                    </div>
+
+                    <!-- Confidence Progress Bar -->
+                    <div class="confidence-bar-wrap">
+                        <div class="confidence-bar-label">
+                            <span>Statistical Confidence</span>
+                            <span id="confidencePercent">98.5%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" id="confidenceBar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Thermodynamics Explanation -->
+                    <div class="explanation-box" id="predictionExplanation">
+                        Evaluating atmospheric parameters against trained Random Forest decision trees...
+                    </div>
+
+                    <!-- Summary Badge Metrics -->
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-bottom: 1.5rem;">
+                        <div style="background: var(--sky-ultra-light); padding: 0.75rem; border-radius: 10px; border: 1px solid var(--sky-soft);">
+                            <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Temperature</span>
+                            <strong style="color: var(--primary-dark);" id="summaryTemp">-- °C</strong>
+                        </div>
+                        <div style="background: var(--sky-ultra-light); padding: 0.75rem; border-radius: 10px; border: 1px solid var(--sky-soft);">
+                            <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Humidity</span>
+                            <strong style="color: var(--primary-dark);" id="summaryHumidity">-- %</strong>
+                        </div>
+                        <div style="background: var(--sky-ultra-light); padding: 0.75rem; border-radius: 10px; border: 1px solid var(--sky-soft);">
+                            <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Pressure</span>
+                            <strong style="color: var(--primary-dark);" id="summaryPressure">-- hPa</strong>
+                        </div>
+                        <div style="background: var(--sky-ultra-light); padding: 0.75rem; border-radius: 10px; border: 1px solid var(--sky-soft);">
+                            <span style="font-size: 0.75rem; color: var(--text-muted); display: block;">Wind Speed</span>
+                            <strong style="color: var(--primary-dark);" id="summaryWind">-- km/h</strong>
+                        </div>
+                    </div>
+
+                    <!-- Probability Distribution Breakdown -->
+                    <div class="probabilities-breakdown">
+                        <h4>Class Probabilities Breakdown</h4>
+                        <div id="probList">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <a href="dashboard.html" style="font-size: 0.85rem; color: var(--primary-blue); font-weight: 700; text-decoration: underline;">
+                            <i class="fa-solid fa-chart-line"></i> View Prediction History in Dashboard
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>WeatherPredict AI</h3>
+                <p>
+                    A comprehensive Machine Learning mini project applying supervised classification algorithms to predict meteorological conditions from thermodynamic measurements.
+                </p>
+                <div style="margin-top: 1rem; font-size: 0.8rem; color: #64748b;">
+                    College Academic Project Demonstration &copy; 2026
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="prediction.html">Predict Weather</a></li>
+                    <li><a href="dashboard.html">Analytics Dashboard</a></li>
+                    <li><a href="about.html">About Project</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ML Architecture</h4>
+                <ul>
+                    <li><a href="about.html#algorithms">Random Forest (Best)</a></li>
+                    <li><a href="about.html#algorithms">Decision Tree</a></li>
+                    <li><a href="about.html#algorithms">Logistic Regression</a></li>
+                    <li><a href="about.html#algorithms">K-Nearest Neighbors</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Technology Stack</h4>
+                <ul>
+                    <li><a href="about.html#tech">Node.js & Express</a></li>
+                    <li><a href="about.html#tech">Python 3 & Scikit-Learn</a></li>
+                    <li><a href="about.html#tech">Child Process IPC</a></li>
+                    <li><a href="about.html#tech">Chart.js & Matplotlib</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>Project Domain: Machine Learning & Data Science</span>
+            <span>Supervised Weather Classification System</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/prediction.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "weather-prediction-backend",
+  "version": "1.0.0",
+  "description": "Express.js backend for Weather Prediction System using Python Machine Learning",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

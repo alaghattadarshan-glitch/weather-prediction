@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Analytics Dashboard - WeatherPredict AI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for Interactive Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Professional Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-cloud-sun-rain"></i>
+                </div>
+                <span>WeatherPredict<span style="color: var(--primary-blue);">AI</span></span>
+                <span class="brand-badge">ML Core</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="prediction.html" class="nav-link">Predict Weather</a></li>
+                <li><a href="prediction.html" class="nav-btn"><i class="fa-solid fa-bolt"></i> Live Predict</a></li>
+            </ul>
+            <button class="mobile-toggle" aria-label="Toggle navigation">☰</button>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div style="background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%); padding: 3rem 1.5rem 1.5rem;">
+        <div class="container" style="padding-top: 0; padding-bottom: 0;">
+            <span class="section-tag"><i class="fa-solid fa-chart-pie"></i> Model & System Telemetry</span>
+            <h1 style="font-size: 2.4rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 0.5rem;">
+                Machine Learning Analytics Dashboard
+            </h1>
+            <p style="color: var(--text-secondary); max-width: 720px; font-size: 1.05rem;">
+                Explore real evaluation metrics from 4 classification algorithms trained on the dataset, real-time prediction distribution, and high-resolution scientific visualizations.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Container -->
+    <main class="container">
+
+        <!-- Top Metric Summary Cards -->
+        <div class="stats-overview">
+            <!-- 1. Total Predictions -->
+            <div class="stat-card">
+                <div class="stat-card-icon" style="background: #e0f2fe; color: var(--primary-blue);">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div class="stat-card-data">
+                    <span class="label">Total Predictions Made</span>
+                    <span class="value" id="statTotalPredictions">--</span>
+                </div>
+            </div>
+
+            <!-- 2. Most Frequent Weather Condition -->
+            <div class="stat-card">
+                <div class="stat-card-icon" style="background: #fef08a; color: #ca8a04;">
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+                <div class="stat-card-data">
+                    <span class="label">Most Frequent Condition</span>
+                    <span class="value" id="statMostFrequent" style="font-size: 1.45rem;">--</span>
+                </div>
+            </div>
+
+            <!-- 3. Best Model Accuracy -->
+            <div class="stat-card">
+                <div class="stat-card-icon" style="background: #dcfce7; color: #16a34a;">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <div class="stat-card-data">
+                    <span class="label">Best Model Test Accuracy</span>
+                    <span class="value" id="statAccuracy" style="color: #16a34a;">99.86%</span>
+                </div>
+            </div>
+
+            <!-- 4. Selected Algorithm -->
+            <div class="stat-card">
+                <div class="stat-card-icon" style="background: #ede9fe; color: #7c3aed;">
+                    <i class="fa-solid fa-network-wired"></i>
+                </div>
+                <div class="stat-card-data">
+                    <span class="label">Production Algorithm</span>
+                    <span class="value" id="statModelName" style="font-size: 1.45rem;">Random Forest</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Charts Grid (Chart.js) -->
+        <div class="charts-grid">
+            <!-- Chart 1: Condition Distribution -->
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <h3><i class="fa-solid fa-chart-pie" style="color: var(--primary-blue); margin-right: 0.5rem;"></i> Real-Time Predictions Distribution</h3>
+                    <span style="font-size: 0.75rem; background: var(--sky-soft); padding: 0.2rem 0.6rem; border-radius: 9999px; font-weight: 700; color: var(--primary-blue);">Live History</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="conditionChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Algorithm Comparison Bar Chart -->
+            <div class="chart-card">
+                <div class="chart-card-header">
+                    <h3><i class="fa-solid fa-chart-column" style="color: var(--primary-blue); margin-right: 0.5rem;"></i> ML Algorithms Test Comparison</h3>
+                    <span style="font-size: 0.75rem; background: #dcfce7; padding: 0.2rem 0.6rem; border-radius: 9999px; font-weight: 700; color: #15803d;">Stratified 20% Test</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="modelComparisonChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 3: Temperature vs Humidity Scatter / Trend -->
+            <div class="chart-card full-width">
+                <div class="chart-card-header">
+                    <h3><i class="fa-solid fa-chart-line" style="color: var(--primary-blue); margin-right: 0.5rem;"></i> Recent Atmospheric Trend: Temperature vs. Humidity</h3>
+                    <span style="font-size: 0.75rem; color: var(--text-muted);">Recorded User Inferences</span>
+                </div>
+                <div class="chart-container" style="height: 260px;">
+                    <canvas id="scatterTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Prediction Inferences Activity Table -->
+        <div class="table-card" style="margin-bottom: 3.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+                <div>
+                    <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--primary-dark);"><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary-blue);"></i> Recent Prediction Inferences</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted);">Real-time log of inputs evaluated by the backend Python process.</p>
+                </div>
+                <button id="refreshTableBtn" style="background: var(--sky-soft); color: var(--primary-blue); border: none; padding: 0.4rem 0.85rem; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;">
+                    <i class="fa-solid fa-rotate-right"></i> Refresh
+                </button>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Temp (°C)</th>
+                        <th>Humidity (%)</th>
+                        <th>Pressure (hPa)</th>
+                        <th>Wind (km/h)</th>
+                        <th>Direction</th>
+                        <th>Predicted Condition</th>
+                        <th>Confidence</th>
+                    </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                    <tr>
+                        <td colspan="8" style="text-align: center; color: var(--text-muted); padding: 2rem;">Loading recent predictions...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Scientific Visualizations Gallery (Matplotlib & Seaborn Figures) -->
+        <section>
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <span class="section-tag"><i class="fa-solid fa-flask"></i> Scientific Visualization</span>
+                <h2 class="section-title">Matplotlib & Seaborn Publication Visualizations</h2>
+            </div>
+
+            <div class="viz-gallery">
+                <!-- 1. Model Comparison -->
+                <div class="viz-card">
+                    <div class="viz-img-wrap">
+                        <img src="/visualizations/model_comparison.png" alt="Algorithm Comparison Chart" onerror="this.src='https://placehold.co/600x400?text=Model+Comparison+Plot'">
+                    </div>
+                    <div class="viz-info">
+                        <h4>Supervised Algorithms Benchmark</h4>
+                        <p>Evaluates Decision Tree, Random Forest, Logistic Regression, and KNN across Accuracy, Precision, Recall, and F1-Score metrics.</p>
+                    </div>
+                </div>
+
+                <!-- 2. Confusion Matrix -->
+                <div class="viz-card">
+                    <div class="viz-img-wrap">
+                        <img src="/visualizations/confusion_matrix.png" alt="Confusion Matrix Heatmap" onerror="this.src='https://placehold.co/600x400?text=Confusion+Matrix+Heatmap'">
+                    </div>
+                    <div class="viz-info">
+                        <h4>Confusion Matrix (Best Model)</h4>
+                        <p>Detailed true vs. predicted classifications across the 5 weather classes on the stratified holdout test split.</p>
+                    </div>
+                </div>
+
+                <!-- 3. Feature Importance -->
+                <div class="viz-card">
+                    <div class="viz-img-wrap">
+                        <img src="/visualizations/feature_importance.png" alt="Feature Importance Ranking" onerror="this.src='https://placehold.co/600x400?text=Feature+Importance+Ranking'">
+                    </div>
+                    <div class="viz-info">
+                        <h4>Top Feature Importances</h4>
+                        <p>Relative Gini-importance coefficients showing which atmospheric parameters most heavily determine predicted weather.</p>
+                    </div>
+                </div>
+
+                <!-- 4. Correlation Heatmap -->
+                <div class="viz-card">
+                    <div class="viz-img-wrap">
+                        <img src="/visualizations/correlation_heatmap.png" alt="Correlation Matrix Heatmap" onerror="this.src='https://placehold.co/600x400?text=Correlation+Heatmap'">
+                    </div>
+                    <div class="viz-info">
+                        <h4>Thermodynamic Correlation Matrix</h4>
+                        <p>Pearson cross-correlation coefficients between temperature, humidity, atmospheric pressure, wind, and visibility.</p>
+                    </div>
+                </div>
+
+                <!-- 5. Temperature vs Humidity -->
+                <div class="viz-card">
+                    <div class="viz-img-wrap">
+                        <img src="/visualizations/temp_vs_humidity.png" alt="Temperature vs Humidity" onerror="this.src='https://placehold.co/600x400?text=Temp+vs+Humidity+Plot'">
+                    </div>
+                    <div class="viz-info">
+                        <h4>Thermodynamic State Space</h4>
+                        <p>Scatter distribution of humidity vs. temperature showing clear cluster boundaries separating sunny, rainy, and foggy conditions.</p>
+                    </div>
+                </div>
+
+                <!-- 6. Weather Distribution -->
+                <div class="viz-card">
+                    <div class="viz-img-wrap">
+                        <img src="/visualizations/weather_distribution.png" alt="Weather Distribution in Dataset" onerror="this.src='https://placehold.co/600x400?text=Weather+Distribution'">
+                    </div>
+                    <div class="viz-info">
+                        <h4>Dataset Class Balance</h4>
+                        <p>Sample distribution across all five target categories in the weather dataset ensuring fair class balance during training.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>WeatherPredict AI</h3>
+                <p>
+                    A comprehensive Machine Learning mini project applying supervised classification algorithms to predict meteorological conditions from thermodynamic measurements.
+                </p>
+                <div style="margin-top: 1rem; font-size: 0.8rem; color: #64748b;">
+                    College Academic Project Demonstration &copy; 2026
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="prediction.html">Predict Weather</a></li>
+                    <li><a href="dashboard.html">Analytics Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ML Architecture</h4>
+                <ul>
+                    <li><a href="about.html#algorithms">Random Forest (Best)</a></li>
+                    <li><a href="about.html#algorithms">Decision Tree</a></li>
+                    <li><a href="about.html#algorithms">Logistic Regression</a></li>
+                    <li><a href="about.html#algorithms">K-Nearest Neighbors</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Technology Stack</h4>
+                <ul>
+                    <li><a href="about.html#tech">Node.js & Express</a></li>
+                    <li><a href="about.html#tech">Python 3 & Scikit-Learn</a></li>
+                    <li><a href="about.html#tech">Child Process IPC</a></li>
+                    <li><a href="about.html#tech">Chart.js & Matplotlib</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>Project Domain: Machine Learning & Data Science</span>
+            <span>Supervised Weather Classification System</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
